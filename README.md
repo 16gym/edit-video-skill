@@ -51,5 +51,5 @@ Change `look.md` and `reference.png`. Give Claude a picture of the look you want
 
 ## Good to know
 
-- It is not fast. One 25-second video took up to an hour on a laptop without an NVIDIA card.
+- It is not fast. Two minutes of raw video, 26 seconds when finished, took 25 minutes on a laptop without an NVIDIA card.
 - Watch the result yourself before you post it. The skill checks frames; it can't hear the video.
