@@ -1,0 +1,7 @@
+faster-whisper
+av>=18.1.1,<19
+mediapipe==0.10.21
+onnxruntime
+numpy<2
+scipy
+pillow

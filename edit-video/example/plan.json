@@ -1,0 +1,6 @@
+{"dim": 0.36, "accent": "#ffb257", 
+ "facts": {"cups_coffee": 3, "cups_tea": 5, "cups_water": 8}, "graphics": [
+ {"type": "words", "trigger": "morning", "hand": "points at the wall and holds", "why": "the name of the topic, said while pointing", "at": 4.5, "out": 6.7, "lines": ["morning", "coffee"]},
+ {"type": "bars", "trigger": "cups", "hand": "sweeps from right to left", "why": "three real numbers compared, and the hand draws them", "at": 8.5, "land": 9.9, "out": 10.8, "unit": " cups", "rows": [{"label": "coffee", "value": 3, "accent": true}, {"label": "tea", "value": 5}, {"label": "water", "value": 8}]},
+ {"type": "cards", "hand": "taps three times, lower each time", "why": "a list counted on the wall", "out": 15.0, "items": [{"word": "mail", "trigger": "mail", "at": 12.2, "icon": "M3 6 L21 6 L21 18 L3 18 Z M3 7 L12 13 L21 7", "y": 218}, {"word": "notes", "trigger": "notes", "at": 13.0, "icon": "pencil", "y": 474}]},
+ {"type": "html", "piece": "number-pop-in", "layer": "wall", "trigger": "ten", "hand": "none", "why": "one number is the whole line; nothing in the kit shows a number alone", "at": 17.2, "out": 19.0}]}

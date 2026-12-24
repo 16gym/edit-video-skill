@@ -1,0 +1,55 @@
+# edit-video
+
+A Claude Code skill that turns one raw talking video into a finished one. It cuts your retakes, then puts graphics on the wall beside you that follow your hand.
+
+```
+/edit-video talk.mp4
+```
+
+The finished video is `talk/final.mp4`. Your original file is never changed.
+
+## Install
+
+Open Claude Code in the folder with your video and paste this:
+
+```
+Install the edit-video skill from https://github.com/16gym/edit-video-skill. Copy its edit-video folder into .claude/skills/ in this folder. Then check that I have Python 3.10 to 3.12, ffmpeg and Node 22 or newer, and install what is missing.
+```
+
+Then start a new conversation in the same folder and type `/edit-video` with your file name. The first run takes longer because it downloads the speech, hand and cutout models.
+
+## What it needs
+
+- Claude Code, which comes with a paid Claude plan
+- A 1920x1080 video with you on the left and an empty wall on the right
+
+Everything else is free and runs on your computer.
+
+## How it works
+
+| Step | Who does it | Tools |
+| --- | --- | --- |
+| 1. Listen | Editor | faster-whisper |
+| 2. Cut | Editor | FFmpeg |
+| 3. Plan | Editor and Scout | MediaPipe finds your hand, RVM cuts you out, the Scout searches HyperFrames |
+| 4. Draw | Editor | HyperFrames |
+| 5. Check | Editor | Claude looks at the frames |
+
+The Editor is the main Claude. The Scout is a subagent that goes through the HyperFrames guides and catalog for every new video and comes back with one page of ideas.
+
+| File | What it is |
+| --- | --- |
+| `SKILL.md` | the steps |
+| `scout.md` | the Scout's job |
+| `look.md`, `reference.png` | the style |
+| `kit/` | seven graphics already drawn in that style |
+| `scripts/` | listening, cutting, tracking and checking |
+
+## Make it yours
+
+Change `look.md` and `reference.png`. Give Claude a picture of the look you want and ask it to rewrite the rules.
+
+## Good to know
+
+- It is not fast. One 25-second video took up to an hour on a laptop without an NVIDIA card.
+- Watch the result yourself before you post it. The skill checks frames; it can't hear the video.
