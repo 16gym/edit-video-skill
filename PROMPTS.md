@@ -5,7 +5,7 @@ Open Claude Code in a new folder with your raw video, `opening.mp4`, and paste t
 ## Set up the tools
 
 ```
-I'm going to build a video editing skill in this folder. It needs ffmpeg, Python, Node, faster-whisper, MediaPipe, RVM and HyperFrames. Check what I already have, install what is missing, and show me one table.
+I'm going to build a video editing skill in this folder. It needs ffmpeg, Python, Node, faster-whisper, MediaPipe, RVM and HyperFrames. Check what I already have, and install what is missing. Keep the Python packages inside this folder. Show me one table.
 ```
 
 ## 1. Listen
