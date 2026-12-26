@@ -57,3 +57,7 @@ Change `look.md` and `reference.png`. Give Claude a picture of the look you want
 
 - It is not fast. Two minutes of raw video, 26 seconds when finished, took 25 minutes on a laptop without an NVIDIA card.
 - Watch the result yourself before you post it. The skill checks frames; it can't hear the video.
+
+## License
+
+MIT, see [LICENSE](LICENSE). The Manrope font in `kit/` has its own license, the SIL Open Font License (`kit/Manrope-OFL.txt`).
