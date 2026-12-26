@@ -5,31 +5,31 @@ Open Claude Code in a new folder with your raw video, `opening.mp4`, and paste t
 ## Set up the tools
 
 ```
-I'm going to build a video editing skill in this folder. It needs ffmpeg, Python, Node, faster-whisper, MediaPipe, RVM and HyperFrames. Check what I already have, and install what is missing. Keep the Python packages inside this folder. Test each one on opening.mp4, then show me one table.
+I want to build a skill that edits my videos. We need ffmpeg, Python, Node, faster-whisper, MediaPipe, RVM and HyperFrames. Check which ones I already have, and install the rest. Keep the Python packages in this folder. Then try each one on opening.mp4, and show me in a table what works.
 ```
 
 ## 1. Listen
 
 ```
-I want to build a skill called edit-video in this folder, one piece at a time. Piece one: listen. Write a script that transcribes a video with faster-whisper and saves every word with its start and end time. Run it on opening.mp4 and show me the first ten words.
+Let's build a skill called edit-video in this folder, one piece at a time. Start with listening. Write a script that uses faster-whisper to write down everything I say. Save every word with its start and end time. Try it on opening.mp4, and show me the first ten words.
 ```
 
 ## 2. Cut
 
 ```
-Piece two: cut. Use those word times to find where I repeat a sentence. Keep the last good take, and cut the rest and the dead air. A transcript can hide a retake, so listen again to any spot that looks suspicious. Save it as cut.mp4.
+Now let's cut it. I said some lines a few times, because I kept making mistakes. Use the word times to find them, and only keep my last good try. Cut the other tries, and the silence too. The text can miss some mistakes, so if a part looks strange, listen to it again. Save it as cut.mp4.
 ```
 
 ## 3. Plan
 
 ```
-Piece three: plan. For every line I kept, note what I say and what my hands do. Then send a subagent through the HyperFrames guides and catalog to find what fits each line, and have it look at real frames before it picks. Use real numbers: seconds filmed, cut and kept. Show me the plan as one table.
+Now let's plan the graphics. For each line, write down what I say and what my hands are doing. Then send a subagent to look through the HyperFrames guides and catalog, and find a graphic that fits each line. Have it look at real frames from my video before it picks anything. For the statistics, use the real numbers: how many seconds I filmed, cut and kept. Show me the plan in a table.
 ```
 
 ## 4. Draw
 
 ```
-Piece four: draw. Build the plan with HyperFrames on top of cut.mp4. I stay full screen. Save it as draft-1.mp4.
+The plan looks good, so go ahead and draw it. Use HyperFrames to put the graphics on top of cut.mp4, and keep me full screen. Save it as draft-1.mp4.
 ```
 
 ## The style
@@ -37,19 +37,19 @@ Piece four: draw. Build the plan with HyperFrames on top of cut.mp4. I stay full
 Put a picture of the look you want in the folder first and call it `reference.png`. Change the rules to your own.
 
 ```
-Now the style. This is the look I want: reference.png. Keep the graphics on the wall where I point, never full screen. Find my hand with MediaPipe and cut me out with RVM, so they pass behind me and my hand stays in front. They move with my hand, not after it. White plus one orange, few big words, three bars at most. Write these rules to look.md and save draft-2.mp4.
+It works, but it's not my style yet. I put a picture called reference.png in the folder, and that's the look I want. Put the graphics on the wall where I point, and never cover the whole screen. Use MediaPipe to find my hand, and RVM to cut me out. That way the graphics go behind me, and my hand stays in front. They should move at the same time as my hand. Only use white and one orange, just a few big words, and no more than three bars in a chart. Save these rules in look.md, then make draft-2.mp4.
 ```
 
 ## 5. Check
 
 ```
-Piece five: check. Look at frames from the finished video and ask three questions. Can I read it on a phone? Does it arrive with my hand? Does it land on the right word? Fix what fails and save final.mp4.
+Now check your own video. Look at frames from it, and ask yourself three questions. Can I read it on a phone? Do the graphics move with my hand? Does each one show up on the right word? Fix anything that fails, and save it as final.mp4.
 ```
 
 ## Put it together
 
 ```
-Now put the five pieces together: listen, cut, plan, draw, check. Keep the search as its own subagent, so every new video gets its own graphics. Write one SKILL.md so next time I only type /edit-video and a file name.
+Everything works, so let's turn it into one skill. Put the five pieces together: listen, cut, plan, draw and check. Keep the search in its own subagent, so every new video gets its own graphics. Put the steps in SKILL.md, so next time I just type /edit-video and the file name.
 ```
 
 ## Use it
