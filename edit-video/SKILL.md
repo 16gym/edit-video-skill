@@ -9,7 +9,7 @@ argument-hint: <video file>
 `/edit-video talk.mp4` runs all five steps and ends with `talk/final.mp4`. Don't stop for approval between steps. Ask only if the file is missing or a choice would change what the speaker says.
 
 - `S` = this skill's folder. `RAW` = the file named. `WORK` = a new folder next to it with the same name, no extension. If `WORK` already has a `final.mp4`, use `WORK-2` and so on; never overwrite the user's files.
-- `PY` = the skill's own Python: `.venv` in the project folder (`.venv/Scripts/python` on Windows, `.venv/bin/python` elsewhere). First time only: `python -m venv .venv`, then `PY -m pip install -r S/requirements.txt`; on Windows also `PY -m pip install --force-reinstall --no-deps onnxruntime-directml`, which makes step 3 about four times faster. Needs Python 3.10 to 3.12, ffmpeg and Node 22+.
+- `PY` = the skill's own Python: `.venv` in the project folder (`.venv/Scripts/python` on Windows, `.venv/bin/python` elsewhere). First time only: `python -m venv .venv`, then `PY -m pip install -r S/requirements.txt`; on Windows also `PY -m pip install --force-reinstall --no-deps onnxruntime-directml`, which makes step 3 about four times faster. Needs Python 3.10 to 3.12, ffmpeg and Node 22.19+.
 - All times are seconds. Judge the picture by looking at frames (ffmpeg, then the Read tool), never from code.
 - The tools are made for 1920x1080 with the speaker on the left. Check `RAW` with ffprobe; if it is another shape, say so before step 4.
 

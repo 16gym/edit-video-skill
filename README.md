@@ -13,7 +13,7 @@ The finished video is `talk/final.mp4`. Your original file is never changed.
 Open Claude Code in the folder with your video and paste this:
 
 ```
-Install the edit-video skill from https://github.com/16gym/edit-video-skill. Copy its edit-video folder into .claude/skills/ in this folder. Then check that I have Python 3.10 to 3.12, ffmpeg and Node 22 or newer, and install what is missing.
+Install the edit-video skill from https://github.com/16gym/edit-video-skill. Copy its edit-video folder into .claude/skills/ in this folder. Then check that I have Python 3.10 to 3.12, ffmpeg and Node 22.19 or newer, and install what is missing.
 ```
 
 Then start a new conversation in the same folder and type `/edit-video` with your file name. The first run takes longer because it downloads the speech, hand and cutout models.
