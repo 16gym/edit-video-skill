@@ -45,6 +45,10 @@ The Editor is the main Claude. The Scout is a subagent that goes through the Hyp
 | `kit/` | seven graphics already drawn in that style |
 | `scripts/` | listening, cutting, tracking and checking |
 
+## Build it yourself
+
+[PROMPTS.md](PROMPTS.md) has every prompt from the video, in order. The skill in this repo is a more finished version of what they build.
+
 ## Make it yours
 
 Change `look.md` and `reference.png`. Give Claude a picture of the look you want and ask it to rewrite the rules.
