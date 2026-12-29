@@ -1,10 +1,12 @@
 """Transcribe a video and save every word with its start and end time (seconds).
 
 Usage: python listen.py VIDEO [--model large-v3-turbo] [--language en]
-Writes VIDEO's name + .words.json next to the video.
+Writes VIDEO's name + .words.json next to the video. --model small is about five times faster and good enough to find
+where to cut a long recording; leave it out for the finished cut, whose words end up on screen.
 """
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -18,7 +20,7 @@ args = parser.parse_args()
 if not args.video.is_file():
     sys.exit(f"Video not found: {args.video}")
 
-model = WhisperModel(args.model, device="auto", compute_type="int8")
+model = WhisperModel(args.model, device="auto", compute_type="int8", cpu_threads=os.cpu_count() or 0)
 segments, info = model.transcribe(
     str(args.video), language=args.language, word_timestamps=True
 )

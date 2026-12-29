@@ -6,6 +6,7 @@ its real sound start/end in seconds and what was heard in it.
 """
 import argparse
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -41,7 +42,7 @@ if __name__ == "__main__":
             print(f"  {w['start']:.2f}-{w['end']:.2f}  {w['word']}")
 
     audio = decode_audio(str(args.video), sampling_rate=RATE)
-    model = WhisperModel(args.model, device="auto", compute_type="int8")
+    model = WhisperModel(args.model, device="auto", compute_type="int8", cpu_threads=os.cpu_count() or 0)
     pad = np.zeros(RATE // 2, "float32")
     print("Stretches of sound:")
     for start, end in stretches(audio):

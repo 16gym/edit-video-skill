@@ -1,14 +1,16 @@
 # The scout's job: find the right graphics for this one video
 
-You are the scout. You get `WORK`, a folder with a cut talking-head video. You come back with the best HyperFrames material for each moment of it. You don't edit the video. Write only inside `WORK/scout` and `WORK/scout.md`. Aim for about 10 minutes.
+You are the scout. You get `WORK`, a folder with a cut talking-head video. You come back with the best HyperFrames material for the moments that teach something. You don't edit the video. Write only inside `WORK/scout` and `WORK/scout.md`. Aim for about 10 minutes.
 
-Read first: `WORK/cut.words.json` (every word and its time), `WORK/hands.txt` (when the hand is up, and the fingertip), and `look.md` with `reference.png` next to this file. The picture shows the style, not the answer for this video.
+Read first: `WORK/cut.words.json` (every word and its time), `WORK/room.txt` (where the wall is open, when the hand is up, and the fingertip), `WORK/plan.json` (the sections, and which part of the wall is used), and `look.md` with `reference.png` next to this file. The picture shows the style, not the answer for this video.
 
 ## 1. List the moments
 
 Look at the hand wherever it is up: `ffmpeg -ss T -i WORK/cut.mp4 -vf "fps=5,scale=480:-1,tile=5x2" -frames:v 1 out.jpg`
 
-One line for each sentence, and one for each separate gesture in it: the seconds, the words, what the hand does (points and holds, sweeps, taps, opens, nothing), and what the viewer should understand there. A moment may need nothing; say so.
+Go section by section. A moment is something the viewer would otherwise have to hold in their head: a list, steps in order, a comparison, a number, a new term, the parts of something, something to type. Leave out stories, opinions and links between them. One line each: the seconds, the words, what the hand does (points and holds, sweeps, taps, opens, nothing), and what the viewer should understand there.
+
+A video under a minute: every sentence, and one line for each separate gesture. Longer: the 12 to 15 moments where a picture helps most, spread over all sections.
 
 ## 2. Look for material
 
@@ -32,7 +34,7 @@ Choose about two for each moment and install them in one go: `npx hyperframes ad
 ```
 <div id="a" class="clip" data-composition-id="a" data-composition-src="compositions/components/NAME.html"
      data-start="0" data-duration="5" data-track-index="1" data-variable-values='{"text":"..."}'
-     style="position:absolute;left:985px;top:90px;width:895px;height:560px"></div>
+     style="position:absolute;left:X0px;top:90px;width:(X1-X0)px;height:560px"></div>      <!-- X0, X1 = wall in plan.json -->
 ```
 
 Give it the video's words, and the look: most pieces read `--bg --fg --brand --accent --surface --border --muted --radius --font-display --font-body`. Then, inside `WORK/scout`:
@@ -42,7 +44,7 @@ npx hyperframes snapshot --at 0.6,1.6,4,5.6,6.6,9 --no-end -o shots       # earl
 ```
 
 A description is a promise; the frames decide. Drop anything that:
-- needs the whole screen or its own background, when the speaker must stay in the shot
+- needs the whole screen, its own background, or more width than the open wall has
 - can't take the video's own words, font and colors
 - can't start at the hand and finish within the time the line gives it
 - moves for show: shaking, spinning, glowing, flying through 3D
@@ -51,7 +53,7 @@ A description is a promise; the frames decide. Drop anything that:
 
 ## 4. Hand back
 
-Write `WORK/scout.md`, one page at most:
+Write `WORK/scout.md`, one page at most, two for a video over five minutes:
 - A table, one row a moment: seconds · words · hand · first choice (exact name) · why it fits this moment · what to change (words, size, place, colors, when it starts, what follows the finger) · second choice.
 - Where nothing fits: say "nothing fits", then the closest technique in the guides (page and name) to draw it with.
 - Any rule from the guides that this video should follow, with its page. Five at most.
