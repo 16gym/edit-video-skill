@@ -82,7 +82,7 @@ Write `WORK/plan.json` in the shape of `S/example/plan.json`. Each graphic has a
 | `bars` | numbers are compared, or the hand sweeps sideways | `rows`: 1 to 3 of `label` (one or two words), `value`, one `accent`; `unit`, `prefix`. No hand: `dir`: 1, they grow right by themselves. With a sweeping hand: `dir`: -1 grows left; `land`: when the sweep ends; `anchor`: the x where the sweep starts. The longest bar ends where the finger ends, even if it crosses the face for a second: never shorten it with `reach` |
 | `cards` | a list, steps, or words that are tapped | `items`: 2 to 5 of `word`, `trigger`, `at`, `icon`, `accent` for the one that matters; `y` only to follow a tap |
 | `diagram` | the parts of something are named or presented | `top`: an icon; `parts`: 2 to 5 icons |
-| `stack` | the hand points at places one after another | `items`: `word`, `trigger`, `at`, `x`, `y`, `size` |
+| `stack` | the hand points at places one after another | `items`: `word`, `trigger`, `at`, `x`, `y`, `size`, `accent` for the last one or the one that matters |
 | `big` | one word carries the line, no hand | `word` |
 | `terminal` | something the viewer should type or paste | `command`; `ticks`: up to 3 single words, none on a wall under 700 px wide |
 | `html` | a catalog piece, or a technique from a guide, shows it better | `piece`: its name; `layer`: `wall` (behind the speaker) or `front`; `cues`: `[{"trigger", "at"}, ...]` for each part that arrives later, so the check can test it; `land`: the second when all of it is shown |

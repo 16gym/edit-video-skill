@@ -91,7 +91,7 @@ function diagram(g, t) { const e = 1 - stay(t, g.out), a = g.at; if (t < a || e 
   node(mid, y1, ramp(t, a, .45), g.top, true); g.parts.forEach((name, i) => node(xs[i], y2, ramp(t, a + .72 + i * .07, .4), name)); x.restore(); }
 
 // ---- stack: words that settle where he points, one at a time. ---- big: one word slides out from behind him
-function stack(g, t) { g.items.forEach(it => { const k = ramp(t, it.at, .5), e = 1 - stay(t, g.out); if (k <= 0 || e >= 1) return; x.save(); x.globalAlpha = out(k) * (1 - e); x.translate(-46 * (1 - out(k)), 0); shade(1); font(it.size ?? 190); x.fillStyle = WHITE; x.fillText(it.word, it.x, it.y); x.restore(); }); }
+function stack(g, t) { g.items.forEach(it => { const k = ramp(t, it.at, .5), e = 1 - stay(t, g.out); if (k <= 0 || e >= 1) return; x.save(); x.globalAlpha = out(k) * (1 - e); x.translate(-46 * (1 - out(k)), 0); shade(1); font(it.size ?? 190); x.fillStyle = it.accent ? mix(1) : WHITE; x.fillText(it.word, it.x, it.y); x.restore(); }); }
 function big(g, t) { const k = ramp(t, g.at, 1), e = ramp(t, g.out ?? 1e9, .4), X = g.x ?? L0; if (k <= 0 || e >= 1) return; let S = g.size ?? 360; S = Math.min(S, S * (R0 - X) / width(g.word, S, -.04)); x.save(); x.beginPath(); x.rect(X - 295, 0, W, H); x.clip(); x.globalAlpha = 1 - io(e); x.translate(-900 * (1 - out(k)) + 30 * e ** 3, 0); shade(1); x.fillStyle = WHITE; font(S, -.04); x.fillText(g.word, X, g.y ?? 500); x.restore(); }
 
 // ---- terminal: types one command, then ticks off what it does
