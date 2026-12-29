@@ -7,6 +7,7 @@ its real sound start/end in seconds and what was heard in it.
 import argparse
 import json
 import os
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -42,16 +43,21 @@ if __name__ == "__main__":
             print(f"  {w['start']:.2f}-{w['end']:.2f}  {w['word']}")
 
     audio = decode_audio(str(args.video), sampling_rate=RATE)
-    model = WhisperModel(args.model, device="auto", compute_type="int8", cpu_threads=os.cpu_count() or 0)
+    model = WhisperModel(args.model, device="auto", compute_type="int8", cpu_threads=max(1, (os.cpu_count() or 4) // 4), num_workers=4)
     pad = np.zeros(RATE // 2, "float32")
     print("Stretches of sound:")
-    for start, end in stretches(audio):
+
+    def hear(stretch):
+        start, end = stretch
         if end - start < 0.15:
-            print(f"  {start:.2f}-{end:.2f}  (click or breath)")
-            continue
+            return f"  {start:.2f}-{end:.2f}  (click or breath)"
         clip = audio[int(max(0, start - 0.08) * RATE) : int((end + 0.08) * RATE)]
         segments, _ = model.transcribe(
             np.concatenate([pad, clip, pad]), language=first["language"],
             condition_on_previous_text=False,
         )
-        print(f"  {start:.2f}-{end:.2f}  {' '.join(s.text.strip() for s in segments)}", flush=True)
+        return f"  {start:.2f}-{end:.2f}  {' '.join(s.text.strip() for s in segments)}"
+
+    with ThreadPoolExecutor(4) as pool:
+        for line in pool.map(hear, stretches(audio)):
+            print(line, flush=True)

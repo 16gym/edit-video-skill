@@ -1,12 +1,12 @@
 # edit-video
 
-A Claude Code skill that turns one raw talking video into a finished one. It cuts your retakes, then puts graphics on the wall beside you that follow your hand.
+A Claude Code skill that edits explainer videos, where you talk to the camera and teach something. It cuts your retakes, then puts graphics on the wall beside you. They arrive on the word you say, or where your hand points.
 
 ```
 /edit-video talk.mp4
 ```
 
-The finished video is `talk/final.mp4`. Your original file is never changed.
+The finished video is `talk/final.mp4`, and `talk/chapters.txt` has the chapters to paste under it. Your original file is never changed.
 
 ## Install
 
@@ -21,7 +21,7 @@ Then start a new conversation in the same folder and type `/edit-video` with you
 ## What it needs
 
 - Claude Code, which comes with a paid Claude plan
-- A 1920x1080 video with you on the left and an empty wall on the right
+- A 1920x1080 video with some empty wall next to you, left or right. Pointing at it is optional
 
 Everything else is free and runs on your computer.
 
@@ -31,8 +31,8 @@ Everything else is free and runs on your computer.
 | --- | --- | --- |
 | 1. Listen | Editor | faster-whisper |
 | 2. Cut | Editor | FFmpeg |
-| 3. Plan | Editor and Scout | MediaPipe finds your hand, RVM cuts you out, the Scout searches HyperFrames |
-| 4. Draw | Editor | HyperFrames |
+| 3. Plan | Editor and Scout | MediaPipe finds your hand, the Scout searches HyperFrames |
+| 4. Draw | Editor | RVM cuts you out, HyperFrames draws |
 | 5. Check | Editor | Claude looks at the frames |
 
 The Editor is the main Claude. The Scout is a subagent that goes through the HyperFrames guides and catalog for every new video and comes back with one page of ideas.
@@ -43,7 +43,15 @@ The Editor is the main Claude. The Scout is a subagent that goes through the Hyp
 | `scout.md` | the Scout's job |
 | `look.md`, `reference.png` | the style |
 | `kit/` | seven graphics already drawn in that style |
-| `scripts/` | listening, cutting, tracking and checking |
+| `scripts/` | listening, cutting, tracking, drawing and checking |
+
+## What it does in a long video
+
+- Splits your lesson into sections, which become the YouTube chapters
+- Draws lists, steps, comparisons, numbers and new terms, and leaves the wall empty while you tell a story
+- Darkens the room only while a graphic is up
+- Draws only the parts that have graphics, and after a change only the part that changed
+- Brings the sound to YouTube's level
 
 ## Build it yourself
 
@@ -55,7 +63,7 @@ Change `look.md` and `reference.png`. Give Claude a picture of the look you want
 
 ## Good to know
 
-- It is not fast. Two minutes of raw video, 26 seconds when finished, took 25 minutes on a laptop without an NVIDIA card.
+- It is not fast. On a laptop without an NVIDIA card, ten minutes of raw video (six when finished) took just under two hours, and two minutes of raw video took 25 minutes.
 - Watch the result yourself before you post it. The skill checks frames; it can't hear the video.
 
 ## License

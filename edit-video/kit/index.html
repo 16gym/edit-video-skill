@@ -7,13 +7,16 @@
     <script src="assets/track.js"></script>
     <style>
       @font-face { font-family: "Manrope8"; src: url("assets/Manrope.ttf"); font-weight: 200 800; }
+      :root { --bg: transparent; --fg: #fff; --ink: #fff; --muted: #fff; --brand: #ffb257; --accent: #ffb257; --accent-2: #ffb257; --surface: rgba(150, 110, 70, .42);
+        --border: rgba(255, 255, 255, .7); --radius: 46px; --font-display: Manrope8; --font-body: Manrope8; --font-mono: Manrope8; }  /* what catalog pieces read */
       html, body { margin: 0; background: #000; }
-      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
-      #root > canvas, .slot { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+      /* Not "root": every catalog piece calls its own box that, and a rule for it here would blow them up. */
+      #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+      #stage > canvas, .slot { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="@LENGTH@" data-width="1920" data-height="1080">
+    <div id="stage" data-composition-id="main" data-start="0" data-duration="@LENGTH@" data-width="1920" data-height="1080">
       <canvas id="room" width="1920" height="1080" style="z-index: 0"></canvas>
       <canvas id="wall" width="1920" height="1080" style="z-index: 1"></canvas>
       <div id="wall-html" class="slot" style="z-index: 2"><!-- pieces behind the speaker --></div>

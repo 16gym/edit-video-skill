@@ -18,17 +18,17 @@ argument-hint: <video file>
 
 ```
 PY S/scripts/listen.py RAW       # every word with its time -> RAW's .words.json
-PY S/scripts/relisten.py RAW     # each stretch of sound on its own
+PY S/scripts/relisten.py RAW     # each stretch of sound on its own; about as long as the video
 ```
 
 Over five minutes of raw video, add `--model small` to the first: it only has to show where to cut. The finished cut is always heard with the big model.
 
-The first pass smooths over retakes. Trust the second: look for a sentence begun twice, a half sentence, and any "suspicious word". Read all of it, also when it is hundreds of lines: retakes hide in the middle.
+The first pass smooths over retakes. Trust the second for where the retakes are, and the first for the wording: look for a sentence begun twice, a half sentence, and any "suspicious word". Read all of it, also when it is hundreds of lines: retakes hide in the middle.
 
 ## 2. Cut
 
 Write `WORK/keep.json`: `[[start, end, "what is said"], ...]`, in order, in raw time.
-- When a line is said more than once, keep the last complete take. Drop false starts, dead air, and talk that is not for the viewer.
+- When a line is said more than once, keep the last complete take. An earlier complete take is better when the last one starts or ends badly. Drop false starts, dead air, and talk that is not for the viewer.
 - When only the end of a sentence was said again, join it where the speaker took a breath, never in the middle of a phrase.
 - `cut.py` melts each part into the next over 0.3 s. Start a part 0.35 s before its first sound.
 - End a part 0.45 to 0.7 s after its last sound. Longer only when a gesture is still showing something: keep the whole gesture, then stop as soon as the hand has left the frame. A pause that shows nothing feels like lag. Between two sections, leave about half a second more: the viewer needs that breath.
@@ -41,7 +41,7 @@ PY S/scripts/listen.py WORK/cut.mp4
 PY S/scripts/check.py WORK        # with no plan yet, it checks the cut
 ```
 
-Read the new transcript as a viewer would, start to end. If a word is clipped, doubled or missing, fix `keep.json` and cut again. The check lists phrases that are said twice and long silences: decide each one. Open `WORK/joins.png`, the middle of the biggest jumps; if a hand is half faded or there are two faces, move the edge.
+Read the new transcript as a viewer would, start to end. If a word is clipped, doubled or missing, collect every fix first, then change `keep.json` and cut once more: each round takes about as long as the finished video, and a half again. The check lists phrases that are said twice and long silences: decide each one. Open `WORK/joins.png`, the middle of the 24 biggest jumps; if a hand is half faded or there are two faces, move the edge.
 
 ## 3. Plan
 
@@ -50,8 +50,9 @@ PY S/scripts/layers.py WORK --look      # about a third of the video's length; s
 ```
 
 It says where the wall is open, how bright it is, and when the hand is up. Look at a frame, then put into `WORK/plan.json`:
-- `wall`: the open side, `[x0, x1]` from `room.txt`. Every graphic fits itself between those two. Both sides open: take the calmer one.
+- `wall`: the open side, `[x0, x1]` from `room.txt`. Every graphic fits itself between those two. Both sides open: take the one with less unevenness.
 - `dim`: how dark the room goes, 0.36 for a wall of medium brightness. White words must be easy to read, so on a wall brighter than 0.6 use 0.5.
+- `graphics`: an empty list for now.
 - `sections`: `[{"at": 0, "title": "..."}, ...]`, the parts of the lesson in the speaker's order, titles of 1 to 3 words. Usually one for every 40 to 90 seconds, each at least 10 s; a video under a minute needs none.
 
 For each section, write down the one thing the viewer should remember. That thing gets the section's best graphic.
@@ -84,7 +85,7 @@ Write `WORK/plan.json` in the shape of `S/example/plan.json`. Each graphic has a
 | `stack` | the hand points at places one after another | `items`: `word`, `trigger`, `at`, `x`, `y`, `size` |
 | `big` | one word carries the line, no hand | `word` |
 | `terminal` | something the viewer should type or paste | `command`; `ticks`: up to 3 single words, none on a wall under 700 px wide |
-| `html` | a catalog piece, or a technique from a guide, shows it better | `piece`: its name; `layer`: `wall` (behind the speaker) or `front` |
+| `html` | a catalog piece, or a technique from a guide, shows it better | `piece`: its name; `layer`: `wall` (behind the speaker) or `front`; `cues`: `[{"trigger", "at"}, ...]` for each part that arrives later, so the check can test it; `land`: the second when all of it is shown |
 
 Icons: `card sync file sound scissors list pencil check`, or any SVG path on a 24x24 grid.
 
@@ -104,21 +105,24 @@ PY S/scripts/check.py WORK       # fix the plan until nothing fails
 **Read `S/look.md` and look at `S/reference.png` first, every time.** They win over any default style, including HyperFrames' own.
 
 ```
-PY S/scripts/layers.py WORK             # the speaker and the hand, cut out of the room, only where a graphic is; about 5 s for each second
-cp WORK/plan.json WORK/graphics/plan.json
+PY S/scripts/layers.py WORK             # the speaker and the hand, cut out of the room, only where a graphic is; about 6 s for each second
 cd WORK/graphics
-npx hyperframes snapshot --at T1,T2,... --no-end    # graphics arriving, halfway and complete; look, then fix plan.json and copy it again
-cd - && PY S/scripts/film.py WORK WORK/final.mp4    # draws each scene, then puts them back into the cut; about 6 s for each second with a graphic
+npx hyperframes snapshot --at T1,T2,... --no-end -o ../shots    # graphics arriving, halfway and complete; look, then fix plan.json and copy it to WORK/graphics
+cd - && PY S/scripts/film.py WORK WORK/final.mp4    # draws each scene, then puts them back into the cut; about 20 s a scene, and 4 s for each second with a graphic
 ```
 
-A scene is a stretch with graphics; between scenes the cut plays as it is, and a snapshot there is black. All times stay the cut's own seconds. `film.py` draws only the scenes that changed, so to fix one graphic, change `plan.json` and run it again (run `layers.py` first if a graphic moved in time). Snapshot every graphic once, and at least one per type at full size.
+A scene is a stretch with graphics; between scenes the cut plays as it is, and a snapshot there is black. All times stay the cut's own seconds. `film.py` draws only the scenes whose part of `plan.json` changed, so to fix one graphic, change `plan.json` and run it again (run `layers.py` first if a graphic moved in time). After a change to `kit.js`, `index.html` or a piece it draws everything again, unless you name a second inside each scene you changed: `--only 134.4 276.5`. Snapshot every graphic once, and at least one per type at full size.
 
 For every `html` graphic, put the piece on the stage before the snapshot:
 
 1. `npx hyperframes add NAME --no-clipboard` inside `WORK/graphics`, then read the comment at the top of the installed file.
-2. Paste its markup into `#wall-html` or `#front-html` in `index.html`, on an element with `class="clip"`, `data-start` and `data-duration`. Its styles go in `<style>`, its tweens in the `main` timeline. A block with its own timeline goes in as a `<div data-composition-src="compositions/NAME.html" ...>`.
-3. Make it ours: the video's own words, the font `Manrope8`, the colors and sizes in `look.md`, no background of its own.
-4. Tie it to the hand. `FINGER(t)` gives the fingertip `[x, y]` at any second, or null. A piece that arrives with a point or a tap starts at the fingertip; a piece that is pulled reads `FINGER(t)` in the timeline's `onUpdate`.
+2. Give each use its own copy, `compositions/ID.html`, with the piece's name replaced by its name plus ID everywhere in it. Two uses of one file mix up their words.
+3. Set its length in the copy: `data-duration`, and any `dataset.duration || "4"` or `DUR = 8` in its script. Left alone, it disappears after 3 to 8 seconds.
+4. Put it into `#wall-html` or `#front-html` in `index.html`: `<div id="h-ID" class="clip" data-composition-id="NAME-ID" data-composition-src="compositions/ID.html" data-start="..." data-duration="..." data-track-index="1" data-variable-values='{...}' style="position:absolute;left:X0px;top:90px;width:(X1-X0)px;height:600px"></div>`. A piece that is only a snippet, without a `<template>`, is pasted there instead, its styles into `<style>` and its tweens into the `main` timeline.
+5. Make it ours: the video's own words, `Manrope8`, the colors and sizes in `look.md`, no background of its own. The page already sets the colors that pieces read; sizes usually need `#h-ID .class { ... !important }`. Take out drifting, bouncing and scaling.
+6. Fade it out at `out`, in the `main` timeline: `to("#h-ID", { opacity: 0, duration: .35 }, OUT)`. Times inside a piece count from its own start.
+7. With a script that writes these files for all pieces at once, one change is one line. Look at each piece when it is complete: `check.py` tests its times, not whether a line runs past the wall or wraps once more than planned.
+8. Tie it to the hand, if there is one. `FINGER(t)` gives the fingertip `[x, y]` at any second, or null. A piece that arrives with a point or a tap starts at the fingertip; a piece that is pulled reads `FINGER(t)` in the timeline's `onUpdate`.
 
 The piece still needs its line in `plan.json`: that is what darkens the room, puts the speaker in front, and gets it checked.
 Nothing in the catalog and none of the seven: add a function to `WORK/graphics/kit.js` in the same look, never to the skill's own copy.

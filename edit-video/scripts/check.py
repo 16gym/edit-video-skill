@@ -97,7 +97,7 @@ total = float(frames / fps)
 L, R = plan.get("wall", [985, 1880])
 spans = []
 for g in plan["graphics"]:
-    parts, (first, end) = g.get("items", [g]), span(g, total)
+    parts, (first, end) = g.get("items", [g]) + g.get("cues", []), span(g, total)
     spans.append((first, end, g["type"]))
     for p in parts:
         name, trigger = f"{g['type']} at {p['at']:.2f}", p.get("trigger", g.get("trigger"))
@@ -146,7 +146,7 @@ if len(sys.argv) > 2:
     for g in sorted(plan["graphics"], key=lambda g: span(g, total)):
         ats = [p["at"] for p in g.get("items", [g])]
         end = g.get("out", total)
-        done = g.get("land", max(ats) + {"words": 2.0, "diagram": 1.5, "terminal": 2.0}.get(g["type"], 0.8))
+        done = g.get("land", max(ats + [c["at"] for c in g.get("cues", [])]) + {"words": 2.0, "diagram": 1.5, "terminal": 2.0}.get(g["type"], 0.8))
         four = [(ats[0] + 0.25, "arrives"), ((ats[0] + min(done, end)) / 2, "halfway"), (min(done, end - 0.05), "complete"), (min(end + 0.15, total - 0.05), "leaves")]
         shots += [(t, f"{g['type']} {s}") for t, s in four]
     for f in work.glob("check*.png"):

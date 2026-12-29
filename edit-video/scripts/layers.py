@@ -182,6 +182,7 @@ ranges = [[a, b] for a, b, _ in scenes]
 tip = [have.get(i) for i in range(total)]
 (out / "assets/track.js").write_text("window.TRACK = " + json.dumps({"fps": float(fps), "frames": total, "scenes": ranges, "points": tip}) + ";")
 shutil.copy(kit / "Manrope.ttf", out / "assets/Manrope.ttf")
+shutil.copy(work / "plan.json", out / "plan.json")
 page = out / "index.html"
 if not page.is_file():  # yours to change once it is there; only its length follows the cut
     shutil.copy(kit / "kit.js", out / "kit.js")
